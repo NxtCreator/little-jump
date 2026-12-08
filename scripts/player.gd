@@ -1,6 +1,14 @@
 extends CharacterBody2D
 
-var Gravity = 900.0
+const MAX_JUMP_SPEED := 600.0 # launch speed at full power (pixels per second)
+const ANGLE_SPEED := 90.0 # how fast the aim rotates (degrees per second)
+const POWER_SPEED:= 0.6
+
+
+var aim_angle := 45.0  # degrees: 0 = right, 90 = straight up, 180 = left
+var aim_power := 0.5 # 0.0 to 1.0, a fraction of max power
+
+var gravity = 900.0
 var speed = 100.0
 var jump_speed = -400.0
 var initial_position: Vector2
@@ -15,16 +23,28 @@ func respawn() -> void:
 
 func _physics_process(delta: float) -> void:
 	# 1. Apply gravity to the Y velovity
-	velocity.y += Gravity * delta
+	velocity.y += gravity * delta
 	# 2. Check if the Spacebar is pressed
 	if Input.is_action_just_pressed("jump") && is_on_floor():
 		velocity.y = jump_speed
+		
+	# read inputs
+	var angle_input := Input.get_axis("aim_right", "aim_left")
+	var power_input := Input.get_axis("aim_down", "aim_up")
 	
-	# read input and set direction
-	var direction = Input.get_axis("ui_left", "ui_right")
-	velocity.x = direction * speed
+	aim_angle += angle_input * ANGLE_SPEED * delta
+	aim_power += power_input * POWER_SPEED * delta
+	
+	aim_angle = clampf(aim_angle, 0.0, 180.0)
+	aim_power = clampf(aim_power, 0.1, 1.0)
+
+	
+	print(aim_angle, " ", aim_power)
+	
 	# make a call to move_and_slide() to handle movement and collison for us
 	move_and_slide()
 	
 	if global_position.y > 500:
 		respawn()
+		
+	
