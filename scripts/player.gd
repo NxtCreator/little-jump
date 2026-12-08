@@ -19,6 +19,10 @@ func _ready() -> void:
 func respawn() -> void:
 	global_position = initial_position
 	velocity = Vector2.ZERO
+	
+func get_launch_velocity() -> Vector2:
+	var direction := Vector2.from_angle(deg_to_rad(-aim_angle))
+	return direction * aim_power * MAX_JUMP_SPEED
 
 
 func _physics_process(delta: float) -> void:
@@ -26,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
 	# 2. Check if the Spacebar is pressed
 	if Input.is_action_just_pressed("jump") && is_on_floor():
-		velocity.y = jump_speed
+		velocity = get_launch_velocity()
 		
 	# read inputs
 	var angle_input := Input.get_axis("aim_right", "aim_left")
