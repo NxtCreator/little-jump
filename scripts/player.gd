@@ -3,6 +3,14 @@ extends CharacterBody2D
 var Gravity = 900.0
 var speed = 100.0
 var jump_speed = -400.0
+var initial_position: Vector2
+
+func _ready() -> void:
+	initial_position = global_position
+	
+func respawn() -> void:
+	global_position = initial_position
+	velocity = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
@@ -17,3 +25,6 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction * speed
 	# make a call to move_and_slide() to handle movement and collison for us
 	move_and_slide()
+	
+	if global_position.y > 500:
+		respawn()
