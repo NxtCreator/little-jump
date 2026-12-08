@@ -15,7 +15,7 @@ func respawn() -> void:
 
 func _physics_process(delta: float) -> void:
 	# 1. Apply gravity to the Y velovity
-	velocity.y = Gravity
+	velocity.y += Gravity * delta
 	# 2. Check if the Spacebar is pressed
 	if Input.is_action_just_pressed("jump") && is_on_floor():
 		velocity.y = jump_speed
