@@ -26,9 +26,14 @@ func get_launch_velocity() -> Vector2:
 
 
 func _physics_process(delta: float) -> void:
-	# 1. Apply gravity to the Y velovity
+	# Apply gravity to the Y velovity
 	velocity.y += gravity * delta
-	# 2. Check if the Spacebar is pressed
+	
+	# Stop horizontal movement when you land
+	if is_on_floor():
+		velocity.x = 0.0
+		
+	# Check if the Spacebar is pressed
 	if Input.is_action_just_pressed("jump") && is_on_floor():
 		velocity = get_launch_velocity()
 		
