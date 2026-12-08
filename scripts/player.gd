@@ -1,0 +1,19 @@
+extends CharacterBody2D
+
+var Gravity = 900.0
+var speed = 100.0
+var jump_speed = -400.0
+
+
+func _physics_process(delta: float) -> void:
+	# 1. Apply gravity to the Y velovity
+	velocity.y = Gravity
+	# 2. Check if the Spacebar is pressed
+	if Input.is_action_just_pressed("jump") && is_on_floor():
+		velocity.y = jump_speed
+	
+	# read input and set direction
+	var direction = Input.get_axis("ui_left", "ui_right")
+	velocity.x = direction * speed
+	# make a call to move_and_slide() to handle movement and collison for us
+	move_and_slide()
