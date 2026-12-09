@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
-const ANGLE_SPEED := 90.0 # How fast the aim rotates (degrees per second)
-const LAUNCH_SPEED := 450.0
+
 const PREVIEW_STEPS := 40
 const MAX_LAUNCH_SPEED := 450.0 # the arrow's max length (pixels per second)
 const AIM_SPEED := 300.0 # how fast the arrow grows while a key is held
@@ -14,7 +13,6 @@ var speed = 100.0
 var jump_speed = -400.0
 var initial_position: Vector2
 
-var aim_angle = 45.0
 var aim := Vector2(200.0, -200.0) # launch arrow: x = sideways, y = up is negative
 
 func get_launch_velocity() -> Vector2:
