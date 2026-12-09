@@ -3,6 +3,8 @@ extends CharacterBody2D
 const ANGLE_SPEED := 90.0 # How fast the aim rotates (degrees per second)
 const LAUNCH_SPEED := 450.0
 const PREVIEW_STEPS := 40
+const MAX_LAUNCH_SPEED := 450.0 # the arrow's max length (pixels per second)
+const AIM_SPEED := 300.0 # how fast the arrow grows while a key is held
 
 @onready var parabola: Line2D = $Parabola2D
 
@@ -13,9 +15,10 @@ var jump_speed = -400.0
 var initial_position: Vector2
 
 var aim_angle = 45.0
+var aim := Vector2(200.0, -200.0) # launch arrow: x = sideways, y = up is negative
 
 func get_launch_velocity() -> Vector2:
-	return Vector2.from_angle(deg_to_rad(-aim_angle)) * LAUNCH_SPEED
+	return aim
 
 
 func update_trajectory(delta: float) -> void:
@@ -47,11 +50,10 @@ func _physics_process(delta: float) -> void:
 		velocity = get_launch_velocity()
 	
 	# read input and set direction
-	#var direction = Input.get_axis("ui_left", "ui_right")
-	#velocity.x = direction * speed
-	var angle_input := Input.get_axis("aim_right", "aim_left")
-	aim_angle += angle_input * ANGLE_SPEED * delta
-	aim_angle = clampf(aim_angle, 0.0, 180.0)
+	var aim_input := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+	aim += aim_input * AIM_SPEED * delta
+	aim = aim.limit_length(MAX_LAUNCH_SPEED)
+	aim.y = minf(aim.y, -20.0) #never aim downward
 	update_trajectory(delta)
 
 	# make a call to move_and_slide() to handle movement and collison for us
