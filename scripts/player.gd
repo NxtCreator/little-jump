@@ -1,6 +1,10 @@
 extends CharacterBody2D
 
 const ANGLE_SPEED := 90.0 # How fast the aim rotates (degrees per second)
+const LAUNCH_SPEED := 450.0
+const PREVIEW_STEPS := 40
+
+@onready var parabola: Line2D = $Parabola2D
 
 
 var Gravity = 900.0
@@ -9,6 +13,19 @@ var jump_speed = -400.0
 var initial_position: Vector2
 
 var aim_angle = 45.0
+
+func get_launch_velocity() -> Vector2:
+	return Vector2.from_angle(deg_to_rad(-aim_angle)) * LAUNCH_SPEED
+
+
+func update_trajectory(delta: float) -> void:
+	parabola.clear_points()
+	var pos := Vector2.ZERO
+	var vel := get_launch_velocity()
+	for i in PREVIEW_STEPS:
+		vel.y += Gravity * delta
+		pos += vel * delta
+		parabola.add_point(pos)
 
 func _ready() -> void:
 	initial_position = global_position
@@ -31,7 +48,8 @@ func _physics_process(delta: float) -> void:
 	var angle_input := Input.get_axis("aim_right", "aim_left")
 	aim_angle += angle_input * ANGLE_SPEED * delta
 	aim_angle = clampf(aim_angle, 0.0, 180.0)
-	print(aim_angle)
+	update_trajectory(delta)
+
 	# make a call to move_and_slide() to handle movement and collison for us
 	move_and_slide()
 	
