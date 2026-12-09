@@ -38,9 +38,13 @@ func respawn() -> void:
 func _physics_process(delta: float) -> void:
 	# 1. Apply gravity to the Y velovity
 	velocity.y += Gravity * delta
+	
+	if is_on_floor():
+		velocity.x = 0.0
+	
 	# 2. Check if the Spacebar is pressed
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_speed
+		velocity = get_launch_velocity()
 	
 	# read input and set direction
 	#var direction = Input.get_axis("ui_left", "ui_right")
