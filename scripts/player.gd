@@ -4,8 +4,10 @@ extends CharacterBody2D
 const PREVIEW_STEPS := 40
 const MAX_LAUNCH_SPEED := 450.0 # the arrow's max length (pixels per second)
 const AIM_SPEED := 300.0 # how fast the arrow grows while a key is held
+const DOT_EVERY := 2 # draw a dot on every 2nd point
+const DOT_RADIUS := 2.0
+var preview_points := PackedVector2Array()
 
-@onready var parabola: Line2D = $Parabola2D
 
 
 var Gravity = 900.0
@@ -20,13 +22,18 @@ func get_launch_velocity() -> Vector2:
 
 
 func update_trajectory(delta: float) -> void:
-	parabola.clear_points()
+	preview_points.clear()
 	var pos := Vector2.ZERO
 	var vel := get_launch_velocity()
 	for i in PREVIEW_STEPS:
 		vel.y += Gravity * delta
 		pos += vel * delta
-		parabola.add_point(pos)
+		preview_points.append(pos)
+	queue_redraw()
+	
+func _draw() -> void:
+	for i in range(0, preview_points.size(), DOT_EVERY):
+		draw_circle(preview_points[i], DOT_RADIUS, Color.WHITE)
 
 func _ready() -> void:
 	initial_position = global_position

@@ -16,3 +16,4 @@ position = Vector2(16, 16)
 shape = SubResource("RectangleShape2D_62jd7")
 
 [node name="Parabola2D" type="Line2D" parent="." unique_id=447811452]
+visible = false
