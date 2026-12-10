@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brgwl7voox2r6"]
 
 [ext_resource type="PackedScene" uid="uid://d2aw6h87lr61a" path="res://player.tscn" id="1_gojnm"]
+[ext_resource type="PackedScene" uid="uid://qee3u4ev3at5" path="res://goal.tscn" id="2_1c2mv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1c2mv"]
 size = Vector2(128, 32)
@@ -29,3 +30,6 @@ polygon = PackedVector2Array(0, 0, 128, 0, 128, 32, 0, 32)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1258280187]
 position = Vector2(64, 16)
 shape = SubResource("RectangleShape2D_1c2mv")
+
+[node name="Goal" parent="." unique_id=1165640534 instance=ExtResource("2_1c2mv")]
+position = Vector2(936, 395)
