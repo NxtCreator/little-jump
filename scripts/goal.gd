@@ -3,10 +3,14 @@ extends Node2D
 @export var bob_amount := 6.0 # how far it floats, in pixels, above and below its home
 @export var bob_speed := 3.0 # how fast it bobs (bigger = quicker)
 
+const SPIN_SPEED := 8.0 # radians per second (about 1.3 turns per second)
+
 var _time := 0.0 # a stopwatch: real seconds since this node appeared
 var _base_y := 0.0 # the resting height we bob around
 var _player: Player # store and remember when the player enters Pull Zone
 var _arrived := false # has the player arrived yet?
+var _spin_speed := 0.0
+
 
 
 func _ready() -> void:
@@ -37,7 +41,12 @@ func _process(delta: float) -> void:
 		if _player.global_position.distance_to(global_position) < 2:
 			_arrived = true
 			_player.global_position = global_position
-			print("arrivied")
 			
-		if _arrived:
+		# glue the player to the goal as soon as it arrives
+		if _player and _arrived:
 			_player.global_position = global_position
+			
+	# spin the cube for as long as the goal has hold of it
+	if _player:
+		_player.rotation += SPIN_SPEED * delta
+		
