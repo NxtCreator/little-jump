@@ -5,4 +5,5 @@ func _ready() -> void:
 
 
 func _on_arrived():
-	print("Level complete")
+	$CanvasLayer/WinText.visible = true
+	
