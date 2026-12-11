@@ -1,5 +1,7 @@
 extends Node2D
 
+signal arrived # the cube had reached me!
+
 @export var bob_amount := 6.0 # how far it floats, in pixels, above and below its home
 @export var bob_speed := 3.0 # how fast it bobs (bigger = quicker)
 
@@ -10,6 +12,7 @@ var _base_y := 0.0 # the resting height we bob around
 var _player: Player # store and remember when the player enters Pull Zone
 var _arrived := false # has the player arrived yet?
 var _spin_speed := 0.0
+
 
 
 
@@ -42,6 +45,7 @@ func _process(delta: float) -> void:
 			_arrived = true
 			_player.global_position = global_position
 			$Burst.restart()
+			arrived.emit()
 			
 		# glue the player to the goal as soon as it arrives
 		if _player and _arrived:

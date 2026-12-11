@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://brgwl7voox2r6"]
 
+[ext_resource type="Script" uid="uid://bvrtd3jgitb6x" path="res://scripts/test_level.gd" id="1_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://d2aw6h87lr61a" path="res://player.tscn" id="1_gojnm"]
 [ext_resource type="PackedScene" uid="uid://qee3u4ev3at5" path="res://goal.tscn" id="2_1c2mv"]
 
@@ -7,6 +8,7 @@
 size = Vector2(128, 32)
 
 [node name="Node2D" type="Node2D" unique_id=817093760]
+script = ExtResource("1_f7g2b")
 
 [node name="Player" parent="." unique_id=416754183 instance=ExtResource("1_gojnm")]
 position = Vector2(555, 2)
