@@ -12,9 +12,15 @@ var _base_y := 0.0 # the resting height we bob around
 var _player: Player # store and remember when the player enters Pull Zone
 var _arrived := false # has the player arrived yet?
 var _spin_speed := 0.0
+var active := false
 
-
-
+func set_active(value: bool) -> void:
+	active = value
+	modulate.a = 1.0 if active else 0.35 # dim while locked, bright when open
+	if active:
+		# if the cube is already inside the pull zone, body_entered won't fire again
+		for body in $"Pull Zone".get_overlapping_bodies():
+			_on_body_entered(body)
 
 func _ready() -> void:
 	$"Pull Zone".body_entered.connect(_on_body_entered)

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d2aw6h87lr61a" path="res://player.tscn" id="1_gojnm"]
 [ext_resource type="PackedScene" uid="uid://qee3u4ev3at5" path="res://goal.tscn" id="2_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://55kevwqlf74l" path="res://coin.tscn" id="4_4ptq8"]
+[ext_resource type="Script" uid="uid://dkdob5j0iqb0i" path="res://scripts/camera_2d.gd" id="5_sb12i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1c2mv"]
 size = Vector2(128, 32)
@@ -55,6 +56,15 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "Level Complete!"
 
+[node name="CoinLabel" type="Label" parent="CanvasLayer" unique_id=1518359797]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 48
+
 [node name="Coin" parent="." unique_id=2050017775 instance=ExtResource("4_4ptq8")]
 position = Vector2(645, 299)
 
@@ -63,3 +73,6 @@ position = Vector2(857, 385)
 
 [node name="Coin3" parent="." unique_id=610546039 instance=ExtResource("4_4ptq8")]
 position = Vector2(739, 354)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=5236023]
+script = ExtResource("5_sb12i")
