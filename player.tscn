@@ -9,10 +9,9 @@ size = Vector2(32, 32)
 script = ExtResource("1_4flbx")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=535876072]
-polygon = PackedVector2Array(0, 0, 32, 0, 32, 32, 0, 32)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602831340]
-position = Vector2(16, 16)
 shape = SubResource("RectangleShape2D_62jd7")
 
 [node name="Parabola2D" type="Line2D" parent="." unique_id=447811452]
