@@ -24,7 +24,7 @@ func _on_body_entered(body):
 	if body is Player:
 		_player = body
 		_player.locked = true # tell the cube: stop your own physics. I'm steering now
-		print("Square in range")
+		
 
 
 func _process(delta: float) -> void:
@@ -41,6 +41,7 @@ func _process(delta: float) -> void:
 		if _player.global_position.distance_to(global_position) < 2:
 			_arrived = true
 			_player.global_position = global_position
+			$Burst.restart()
 			
 		# glue the player to the goal as soon as it arrives
 		if _player and _arrived:

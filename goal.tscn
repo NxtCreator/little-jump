@@ -15,3 +15,16 @@ polygon = PackedVector2Array(0, -10, 10, 0, 0, 10, -10, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pull Zone" unique_id=1450305124]
 shape = SubResource("CircleShape2D_62jd7")
+
+[node name="Burst" type="CPUParticles2D" parent="." unique_id=1376813832]
+emitting = false
+amount = 24
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 300)
+initial_velocity_min = 80.0
+initial_velocity_max = 160.0
+scale_amount_min = 3.0
+scale_amount_max = 4.0
