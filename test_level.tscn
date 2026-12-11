@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bvrtd3jgitb6x" path="res://scripts/test_level.gd" id="1_f7g2b"]
 [ext_resource type="PackedScene" uid="uid://d2aw6h87lr61a" path="res://player.tscn" id="1_gojnm"]
 [ext_resource type="PackedScene" uid="uid://qee3u4ev3at5" path="res://goal.tscn" id="2_1c2mv"]
+[ext_resource type="PackedScene" uid="uid://55kevwqlf74l" path="res://coin.tscn" id="4_4ptq8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1c2mv"]
 size = Vector2(128, 32)
@@ -53,3 +54,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "Level Complete!"
+
+[node name="Coin" parent="." unique_id=2050017775 instance=ExtResource("4_4ptq8")]
+position = Vector2(645, 299)
+
+[node name="Coin2" parent="." unique_id=1201850568 instance=ExtResource("4_4ptq8")]
+position = Vector2(857, 385)
+
+[node name="Coin3" parent="." unique_id=610546039 instance=ExtResource("4_4ptq8")]
+position = Vector2(739, 354)
