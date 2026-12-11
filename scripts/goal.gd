@@ -5,13 +5,39 @@ extends Node2D
 
 var _time := 0.0 # a stopwatch: real seconds since this node appeared
 var _base_y := 0.0 # the resting height we bob around
+var _player: Player # store and remember when the player enters Pull Zone
+var _arrived := false # has the player arrived yet?
+
 
 func _ready() -> void:
+	$"Pull Zone".body_entered.connect(_on_body_entered)
+	
 	# Rember where I was placed in the editor, Before the bobbing starts moving me
 	_base_y = position.y
+
+# fires once when a body enters my circle
+func _on_body_entered(body):
+	if body is Player:
+		_player = body
+		_player.locked = true # tell the cube: stop your own physics. I'm steering now
+		print("Square in range")
+
 
 func _process(delta: float) -> void:
 	_time += delta # delta = seconds since  the last frame, so this adds up to real time
 	# cos() swings smoothly between -1 and +1.
 	# Times bob_amount it becomes -6..+6 pixels. Add it to the home height.
 	position.y = _base_y + cos(_time * bob_speed) * bob_amount
+	
+	if _player and not _arrived: # does the player exist?
+		# smoothly move the player to the goals position.
+		_player.global_position = lerp(_player.global_position, global_position, 0.1)
+		
+		# if the distance between player and goal is less than 2px treat them as "arrived"
+		if _player.global_position.distance_to(global_position) < 2:
+			_arrived = true
+			_player.global_position = global_position
+			print("arrivied")
+			
+		if _arrived:
+			_player.global_position = global_position

@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 
+class_name Player
+
 const PREVIEW_STEPS := 40
 const MAX_LAUNCH_SPEED := 450.0 # the arrow's max length (pixels per second)
 const AIM_SPEED := 300.0 # how fast the arrow grows while a key is held
@@ -14,6 +16,8 @@ var Gravity = 900.0
 var speed = 100.0
 var jump_speed = -400.0
 var initial_position: Vector2
+
+var locked := false # true while the goal is pulling us in
 
 var aim := Vector2(200.0, -200.0) # launch arrow: x = sideways, y = up is negative
 
@@ -44,6 +48,11 @@ func respawn() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# first lines of _physics_process
+	if locked:
+		velocity = Vector2.ZERO
+		return # skip aiming, gravity and jumping while something else steers
+		
 	# 1. Apply gravity to the Y velovity
 	velocity.y += Gravity * delta
 	
