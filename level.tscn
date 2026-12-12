@@ -34,9 +34,8 @@ offset_bottom = 23.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 48
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=5236023 node_paths=PackedStringArray("target")]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=5236023]
 editor_draw_limits = true
 script = ExtResource("5_8cye3")
-target = NodePath("")
 
 [node name="Decor" parent="." unique_id=1890412040 instance=ExtResource("6_2orkt")]

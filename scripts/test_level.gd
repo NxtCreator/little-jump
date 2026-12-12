@@ -5,11 +5,7 @@ const PLAYER_SCENE := preload("res://player.tscn")
 const GOAL_SCENE := preload("res://goal.tscn")
 const COIN_SCENE := preload("res://coin.tscn")
 
-@export_multiline var map := """
-...........G
-@.o..o.o....
-=.=..=.=...=
-"""
+
 @export var ledge_color := Color("#cdd0d9")
 @export var block_color := Color("#424252")
 
@@ -45,7 +41,7 @@ func _on_arrived():
 # --- level builder ---
 
 func build() -> void:
-	var rows := map.strip_edges().split("\n")
+	var rows := Game.current_map().strip_edges().split("\n")
 	height_blocks = rows.size()
 	width_blocks = rows[0].length()
 	for r in height_blocks:
