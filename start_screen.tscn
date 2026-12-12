@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://db05a833llbu5"]
+
+[ext_resource type="Script" uid="uid://bmrhkaltuu3rm" path="res://scripts/start_screen.gd" id="1_pevhg"]
+[ext_resource type="PackedScene" uid="uid://css85re2hv1oh" path="res://decor.tscn" id="2_afy8x"]
+
+[node name="StartScreen" type="Control" unique_id=62016988]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pevhg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2089892055]
+
+[node name="Decor" parent="." unique_id=1890412040 instance=ExtResource("2_afy8x")]
+position = Vector2(-415, 104)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1195396739]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1856963117]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=243626789]
+layout_mode = 2
+text = "Little Jump"
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1111065814]
+layout_mode = 2
+text = "Play"
+
+[node name="ControlsHint" type="Label" parent="CenterContainer/VBoxContainer" unique_id=561305748]
+layout_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

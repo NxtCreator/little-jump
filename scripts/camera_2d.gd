@@ -4,6 +4,12 @@ extends Camera2D
 @export var follow_speed := 6.0
 @export var world_bounds := Rect2(0, -540, 1152, 648) # x, y, width, height of the level
 
+func set_bounds(rect: Rect2i) -> void:
+	world_bounds = rect
+	limit_left = rect.position.x
+	limit_top = rect.position.y
+	limit_right = rect.end.x
+	limit_bottom = rect.end.y
 
 func _ready() -> void:
 	limit_left = world_bounds.position.x

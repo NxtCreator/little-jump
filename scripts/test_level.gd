@@ -41,6 +41,16 @@ func _on_arrived():
 	$CanvasLayer/WinText.visible = true
 	await  get_tree().create_timer(2.0).timeout # let the burst and spin play
 	Game.next_level()
+	
+func _fit_camera() -> void:
+	var view := get_viewport_rect().size
+	var level := width_blocks * BLOCK
+	var level_w := width_blocks * BLOCK 
+	var level_h := height_blocks * BLOCK
+	var w := maxf(level_w + 2.0 * BLOCK, view.x) # at least a screen wide, with a block of margin
+	var h := maxf(level_h + 2.0 * BLOCK, view.y)
+	var left := (level_w - w) * 0.5 # center the box on the level
+	$Camera2D.set_bounds(Rect2i(int(left), int(BLOCK - h), int(w), int(h)))
 
 # --- level builder ---
 
@@ -58,6 +68,7 @@ func build() -> void:
 				"@": _spawn_player(cell)
 				"o": _spawn(COIN_SCENE, cell)
 				"G": goal = _spawn(GOAL_SCENE, cell)
+	_fit_camera()
 
 func _cell_center(cell: Vector2i) -> Vector2:
 	return Vector2(cell.x + 0.5, -(cell.y + 0.5)) * BLOCK   # up is negative y
