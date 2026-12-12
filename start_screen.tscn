@@ -13,9 +13,11 @@ grow_vertical = 2
 script = ExtResource("1_pevhg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2089892055]
+position = Vector2(576, 324)
 
 [node name="Decor" parent="." unique_id=1890412040 instance=ExtResource("2_afy8x")]
-position = Vector2(-415, 104)
+position = Vector2(0, 560)
+level_width_blocks = 13
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1195396739]
 layout_mode = 1
