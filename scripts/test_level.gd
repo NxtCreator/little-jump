@@ -36,7 +36,10 @@ func _update_hud() -> void:
 	coin_label.text = str(coins_left)
 
 func _on_arrived():
+	_finished = true
 	$CanvasLayer/WinText.visible = true
+	await  get_tree().create_timer(2.0).timeout # let the burst and spin play
+	Game.next_level()
 
 # --- level builder ---
 
