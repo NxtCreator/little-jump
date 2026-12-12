@@ -2,9 +2,14 @@ extends Camera2D
 
 @export var target: Node2D
 @export var follow_speed := 6.0
+@export var world_bounds := Rect2(0, 0, 1152, 648) # x, y, width, height of the level
 
 
 func _ready() -> void:
+	limit_left = world_bounds.position.x
+	limit_top = world_bounds.position.y
+	limit_right = world_bounds.end.x
+	limit_bottom = world_bounds.end.y
 	if target:
 		global_position = target.global_position
 

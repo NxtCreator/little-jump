@@ -74,5 +74,7 @@ position = Vector2(857, 385)
 [node name="Coin3" parent="." unique_id=610546039 instance=ExtResource("4_4ptq8")]
 position = Vector2(739, 354)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=5236023]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=5236023 node_paths=PackedStringArray("target")]
+editor_draw_limits = true
 script = ExtResource("5_sb12i")
+target = NodePath("../Player")
