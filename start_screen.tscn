@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bmrhkaltuu3rm" path="res://scripts/start_screen.gd" id="1_pevhg"]
 [ext_resource type="PackedScene" uid="uid://css85re2hv1oh" path="res://decor.tscn" id="2_afy8x"]
+[ext_resource type="FontFile" uid="uid://cj157aemlpqt7" path="res://fonts/Space_Grotesk/static/SpaceGrotesk-Bold.ttf" id="3_vdywr"]
+[ext_resource type="FontFile" uid="uid://drmnwcu3otdrq" path="res://fonts/Space_Grotesk/static/SpaceGrotesk-SemiBold.ttf" id="4_cdgt5"]
+[ext_resource type="FontFile" uid="uid://f8jxpyemw6g8" path="res://fonts/Space_Grotesk/static/SpaceGrotesk-Medium.ttf" id="5_l67vj"]
 
 [node name="StartScreen" type="Control" unique_id=62016988]
 layout_mode = 3
@@ -34,6 +37,7 @@ alignment = 1
 
 [node name="GameTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=243626789]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vdywr")
 theme_override_font_sizes/font_size = 64
 text = "LITTLE JUMP"
 horizontal_alignment = 1
@@ -41,10 +45,14 @@ horizontal_alignment = 1
 [node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1111065814]
 custom_minimum_size = Vector2(220, 64)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_cdgt5")
 text = "PLAY"
 
 [node name="ControlsHint" type="Label" parent="CenterContainer/VBoxContainer" unique_id=561305748]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("5_l67vj")
+theme_override_font_sizes/font_size = 20
 text = "ARROW KEYS TO AIM  •  SPACE TO JUMP"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

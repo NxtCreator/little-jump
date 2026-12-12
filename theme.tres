@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dlr4wyvmqsnjy"]
+
+[ext_resource type="FontFile" uid="uid://cby0axcyr2tlt" path="res://fonts/Space_Grotesk/SpaceGrotesk-VariableFont_wght.ttf" id="1_e1x85"]
+
+[resource]
+default_font = ExtResource("1_e1x85")
+default_font_size = 32
