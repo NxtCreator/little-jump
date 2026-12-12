@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://css85re2hv1oh"]
 
 [ext_resource type="Script" uid="uid://rg4t1n8d7b5c" path="res://scripts/decor.gd" id="1_ku8xw"]
+[ext_resource type="Script" uid="uid://bg6cy21gyk2ie" path="res://scripts/snow.gd" id="2_rt772"]
 
 [node name="Decor" type="Node2D" unique_id=1890412040]
 script = ExtResource("1_ku8xw")
+
+[node name="Snow" type="CPUParticles2D" parent="." unique_id=128554846]
+script = ExtResource("2_rt772")
