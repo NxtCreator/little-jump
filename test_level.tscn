@@ -5,11 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://qee3u4ev3at5" path="res://goal.tscn" id="2_1c2mv"]
 [ext_resource type="PackedScene" uid="uid://55kevwqlf74l" path="res://coin.tscn" id="4_4ptq8"]
 [ext_resource type="Script" uid="uid://dkdob5j0iqb0i" path="res://scripts/camera_2d.gd" id="5_sb12i"]
+[ext_resource type="PackedScene" uid="uid://css85re2hv1oh" path="res://decor.tscn" id="6_gbhdq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1c2mv"]
 size = Vector2(128, 32)
 
-[node name="Node2D" type="Node2D" unique_id=817093760]
+[node name="Test-Level" type="Node2D" unique_id=817093760]
 script = ExtResource("1_f7g2b")
 
 [node name="Player" parent="." unique_id=416754183 instance=ExtResource("1_gojnm")]
@@ -78,3 +79,5 @@ position = Vector2(739, 354)
 editor_draw_limits = true
 script = ExtResource("5_sb12i")
 target = NodePath("../Player")
+
+[node name="Decor" parent="." unique_id=1890412040 instance=ExtResource("6_gbhdq")]
