@@ -6,8 +6,8 @@ A small, minimalist arc-jumping puzzle. You are a little white cube in a snowy n
 Platforms float, gaps are wide, and every jump is a single perfect arc you have to line up first.
 
 ![Start Screen](/screenshots/title.png)
-(/screenshots/screenshots/screenshot1.png)
-(/screenshots/screenshots/screenshot2.png)
+(/screenshots/screenshot1.png)
+(/screenshots/screenshot2.png)
 
 **Play it:** [https://mysticbot32.itch.io/little-jump]
 
