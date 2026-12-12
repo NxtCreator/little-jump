@@ -30,7 +30,7 @@ func _ready() -> void:
 
 # fires once when a body enters my circle
 func _on_body_entered(body):
-	if body is Player:
+	if body is Player and active:
 		_player = body
 		_player.locked = true # tell the cube: stop your own physics. I'm steering now
 		

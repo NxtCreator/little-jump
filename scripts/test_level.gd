@@ -11,7 +11,6 @@ func _ready() -> void:
 		coin.collected.connect(_on_coin_collected)
 	goal.arrived.connect(_on_arrived)
 	_update_hud()
-	goal.set_active(coins_left == 0) # a level with no coins starts unlocked
 	
 func _on_coin_collected() -> void:
 	coins_left -= 1
