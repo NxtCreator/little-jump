@@ -15,6 +15,7 @@ var player: Player
 var coins_left := 0
 var width_blocks := 0
 var height_blocks := 0
+var _finished := false # set once on win or fall, so we only trigger once
 
 func _ready() -> void:
 	build()   # spawn everything first, so coins and the goal exist below
@@ -90,3 +91,10 @@ func _make_platform(cell: Vector2i, solid: bool) -> void:
 	look.color = block_color if solid else ledge_color
 	body.add_child(look)
 	add_child(body)
+
+func _physics_process(delta: float) -> void:
+	if _finished or player == null:
+		return
+	if player.global_position.y > 1.5 * BLOCK: # well below the floor line
+		_finished = true
+		Game.restart_level()
