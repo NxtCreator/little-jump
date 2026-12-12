@@ -52,6 +52,9 @@ func _physics_process(delta: float) -> void:
 	# first lines of _physics_process
 	if locked:
 		velocity = Vector2.ZERO
+		if not preview_points.is_empty(): # redraw once, not every frame
+			preview_points.clear()
+			queue_redraw()
 		return # skip aiming, gravity and jumping while something else steers
 		
 	# 1. Apply gravity to the Y velovity
