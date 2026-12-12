@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 class_name Player
 
+const MAX_AIM := Vector2(276.0, 552.0) # 3 and 6 block/s in pixels/s
 const PREVIEW_STEPS := 40
 const MAX_LAUNCH_SPEED := 450.0 # the arrow's max length (pixels per second)
 const AIM_SPEED := 300.0 # how fast the arrow grows while a key is held
@@ -12,7 +13,7 @@ var preview_points := PackedVector2Array()
 
 
 
-var Gravity = 900.0
+var Gravity = 902.0
 var speed = 100.0
 var jump_speed = -400.0
 var initial_position: Vector2
@@ -66,8 +67,8 @@ func _physics_process(delta: float) -> void:
 	# read input and set direction
 	var aim_input := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
 	aim += aim_input * AIM_SPEED * delta
-	aim = aim.limit_length(MAX_LAUNCH_SPEED)
-	aim.y = minf(aim.y, -20.0) #never aim downward
+	aim.x = clampf(aim.x, -MAX_AIM.x, MAX_AIM.x)
+	aim.y = clampf(aim.y, -MAX_AIM.y, -20.0) # always at least a little upward
 	update_trajectory(delta)
 
 	# make a call to move_and_slide() to handle movement and collison for us
