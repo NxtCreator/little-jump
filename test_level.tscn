@@ -81,3 +81,4 @@ script = ExtResource("5_sb12i")
 target = NodePath("../Player")
 
 [node name="Decor" parent="." unique_id=1890412040 instance=ExtResource("6_gbhdq")]
+position = Vector2(0, 560)
